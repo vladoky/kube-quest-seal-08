@@ -1,0 +1,57 @@
+# ПЕЧАТЬ 8 — ПРОСТРАНСТВА
+# Страница потеряна между мирами. Найди её.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: forgotten-realm
+  labels:
+    quest: seal-8
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hollow-depths
+  labels:
+    quest: seal-8
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: silent-halls
+  labels:
+    quest: seal-8
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: empty-page
+  namespace: hollow-depths
+  labels:
+    quest: seal-8
+data:
+  page.txt: |
+    Здесь пусто. Ищи дальше.
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: empty-page
+  namespace: silent-halls
+  labels:
+    quest: seal-8
+data:
+  page.txt: |
+    И здесь пусто. Ты близко.
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lost-page
+  namespace: forgotten-realm
+  labels:
+    quest: seal-8
+data:
+  page.txt: |
+    ПЕЧАТЬ 8 СНЯТА
+    ФРАГМЕНТ VIII: atlas
+    KUBE
